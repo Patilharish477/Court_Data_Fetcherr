@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Case Details - Delhi High Court</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4">Fetched Case Details</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Parties</h5>
+                <p class="card-text">{{ data.parties }}</p>
+
+                <h5 class="card-title">Filing Date</h5>
+                <p class="card-text">{{ data.filing_date }}</p>
+
+                <h5 class="card-title">Next Hearing Date</h5>
+                <p class="card-text">{{ data.next_hearing }}</p>
+
+                <h5 class="card-title">Latest Order PDF</h5>
+                {% if data.pdf_link and data.pdf_link != 'No PDF found' %}
+                <a href="{{ data.pdf_link }}" target="_blank" class="btn btn-outline-primary">Download PDF</a
+          >
+          {% else %}
+          <p class="text-muted">No PDF available.</p>
+          {% endif %}
+        </div>
+      </div>
+      <a href="/" class="btn btn-secondary mt-3">Search Another Case</a>
+            </div>
+</body>
+
+</html>
